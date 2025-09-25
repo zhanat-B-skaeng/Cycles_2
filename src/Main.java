@@ -6,9 +6,10 @@ public class Main {
         System.out.println("HW_9");
         System.out.println("Задача 1");
         int firstFriday = 1;
-        for (int i = 1; i < 31; i = i + 7) {
-            System.out.println("Сегодня пятница " + i + ". Необходимо подготовить отчет");
-
+        for (int day = 1; day <= 31; day++) {
+            if (day == firstFriday || (day > firstFriday && (day - firstFriday) % 7 == 0)) {
+                System.out.println("Сегодня пятница, " + day + " число. Необходимо подготовить отчет");
+            }
         }
         System.out.println("Задача 2");
         System.out.println("Вариант первый с циклом do-while");
@@ -51,18 +52,27 @@ public class Main {
         }
         System.out.println(currentDay);
         System.out.println("Задача 4");
-        int month = 0;
+        int month = 1;
         double total = 0;
-        while (total < 12_000_000) {
-            total = total + 15000;
+        double monthlyDeposit = 15_000;
+        double interestRate = 0.07;
+        double targetAmount = 12_000_000;
+
+        do {
+            total += monthlyDeposit;
+            if (month % 6 == 0) {
+                total += total * interestRate;
+            }
+
+            System.out.println("Месяц: " + month + ", Сумма: " + (int) total);
+
+            if (total >= targetAmount) {
+                System.out.println("Цель достигнута.");
+                break;
+            }
+
             month++;
-            if (total >= 12_000_000)
-                if (month % 6 == 0) {
-                    total = total * 1.07;
-                    break;
-                }
-            System.out.println(" Месяц " + month + " Сумма " + (int) total);
-        }
+        } while (true);
 
         System.out.println("Задача 5");
         int charge = 20;
@@ -88,5 +98,6 @@ public class Main {
 
         }
         System.out.println("Время зарядки составило " + minute + " минут. ");
+
         }
     }
